@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-latin: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f1f0ff;
+  --color-brand-100: #e4e2ff;
+  --color-brand-200: #cdc9ff;
+  --color-brand-300: #aaa2ff;
+  --color-brand-400: #8a7dff;
+  --color-brand-500: #6d5dfc;
+  --color-brand-600: #5a43f0;
+  --color-brand-700: #4b34d4;
+  --color-brand-800: #3e2daa;
+  --color-brand-900: #352a86;
+  --color-brand-950: #0b0a1f;
+
+  --color-accent-300: #67f0c8;
+  --color-accent-400: #2ee0b0;
+  --color-accent-500: #10c69a;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+html[lang="en"] body {
+  font-family: var(--font-latin);
+}
+
+body {
+  @apply bg-white text-slate-800 antialiased;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-gradient {
+  @apply bg-linear-to-l from-accent-300 via-brand-300 to-brand-400 bg-clip-text text-transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
